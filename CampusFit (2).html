@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusFit — Modern University & Sports Hub</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0B1120',
+                        atmajaya: '#fe5d41',
+                        basket: '#3e2878',
+                        renang: '#0090e7',
+                        accentBlue: '#3b82f6',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Syne', 'sans-serif'],
+                    },
+                    backdropBlur: {
+                        xs: '2px',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Modern Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B1120;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 9999px;
+            border: 2px solid #0B1120;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #fe5d41;
+        }
+
+        /* Glassmorphism Classes */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-card-light {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        .glass-nav {
+            background: rgba(11, 17, 32, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Hexagon Clip Paths */
+        .hexagon {
+            clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .hexagon-inner {
+            clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+        }
+
+        /* Dynamic bubble animations */
+        @keyframes float-bubble {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-20vh) scale(1.2); opacity: 0; }
+        }
+        .bubble {
+            position: absolute;
+            bottom: -50px;
+            background: rgba(0, 144, 231, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: float-bubble 8s infinite linear;
+        }
+
+        /* Reveal animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Float elements */
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(1deg); }
+        }
+        .animate-float-slow {
+            animation: floating 6s ease-in-out infinite;
+        }
+
+        /* Image hover zooms */
+        .hover-zoom img {
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .hover-zoom:hover img {
+            transform: scale(1.08);
+        }
+
+        /* Gradient Text Accent */
+        .gradient-text-blue {
+            background: linear-gradient(135deg, #3b82f6 0%, #0090e7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-white text-navy font-sans overflow-x-hidden relative">
+
+    <!-- MODERN LINE LOADING SCREEN -->
+    <div id="loader" class="fixed inset-0 z-50 bg-navy flex flex-col justify-center items-center transition-all duration-700 ease-out">
+        <div class="mb-4">
+            <h1 class="font-display text-4xl md:text-5xl text-white font-extrabold tracking-wider">
+                CAMPUS<span class="text-accentBlue">FIT.</span>
+            </h1>
+        </div>
+        <!-- Modern Animated Line Indicator -->
+        <div class="w-48 h-1 bg-slate-800 rounded-full overflow-hidden relative">
+            <div id="loader-progress" class="absolute h-full bg-gradient-to-r from-accentBlue to-atmajaya rounded-full w-0 transition-all duration-300"></div>
+        </div>
+        <p class="text-xs text-slate-400 mt-2 uppercase tracking-widest font-mono">Loading Experience</p>
+    </div>
+
+    <!-- SCROLL PROGRESS BAR -->
+    <div class="fixed top-0 left-0 h-[4px] bg-gradient-to-r from-atmajaya via-basket to-renang z-50 transition-all duration-100" id="progressBar" style="width: 0%"></div>
+
+    <!-- HEADER / NAVIGATION -->
+    <nav class="fixed top-0 left-0 w-full z-40 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#hero" class="font-display text-2xl font-extrabold tracking-tight text-white flex items-center space-x-2">
+                <span>Campus<span class="text-accentBlue">Fit</span></span>
+            </a>
+            
+            <div class="hidden md:flex space-x-8 text-sm font-semibold text-slate-200">
+                <a href="#atmajaya" class="hover:text-atmajaya transition-colors">UNIKA ATMA JAYA</a>
+                <a href="#basket" class="hover:text-purple-400 transition-colors">BASKET</a>
+                <a href="#renangselam" class="hover:text-renang transition-colors">RENANG SELAM</a>
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <a href="#atmajaya" class="bg-white/10 hover:bg-white text-white hover:text-navy px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 border border-white/10">
+                    Join CampusFit
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION (FULLSCREEN) -->
+    <section id="hero" class="relative min-h-screen bg-navy text-white flex flex-col justify-center items-center overflow-hidden pt-20 px-6">
+        <!-- Interactive Mouse Parallax Background Elements -->
+        <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden opacity-30">
+            <div class="absolute w-[400px] h-[400px] rounded-full bg-blue-600 blur-[120px] -top-20 -left-20 transition-transform duration-300" id="bg-orbs-1"></div>
+            <div class="absolute w-[450px] h-[450px] rounded-full bg-purple-600 blur-[130px] -bottom-20 -right-20 transition-transform duration-300" id="bg-orbs-2"></div>
+        </div>
+
+        <div class="relative z-10 text-center max-w-4xl mx-auto mb-12">
+            <span class="bg-white/10 border border-white/20 text-xs text-blue-200 font-bold px-4 py-1.5 rounded-full uppercase tracking-widest inline-block mb-4 animate-bounce">
+                Platform Mahasiswa Sehat
+            </span>
+            <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-black tracking-tight leading-none mb-6">
+                THE NEXT LEVEL OF <br class="hidden sm:inline">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-purple-400 to-orange-400">STUDENT EXPERIENCE</span>
+            </h1>
+            
+            </p>
+        </div>
+
+        <!-- 3 FLOATING HERO CARDS (INTEGRATING YOUR LOGOS AND IMAGES IN AN ELEGANT GLASSMORPHIC DESIGN) -->
+        <div class="relative z-10 w-full max-w-6xl grid grid-cols-1 md:grid-cols-3 gap-8 px-4 mb-16">
+            <!-- Card 1: Atma Jaya (Image 1 Logo float) -->
+            <div class="group relative bg-slate-900/40 rounded-3xl border border-white/10 overflow-hidden transform-gpu transition-all duration-500 hover:border-atmajaya/50 hover:shadow-2xl hover:shadow-atmajaya/20 flex flex-col justify-between h-[380px]" 
+                 style="transform-style: preserve-3d;" data-tilt-card>
+                <div class="absolute inset-0 z-0 bg-gradient-to-b from-slate-900 via-slate-950 to-navy opacity-90"></div>
+                <!-- Interactive subtle glowing backdrop behind the logo -->
+                <div class="absolute top-[30%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-40 h-40 bg-atmajaya/20 rounded-full blur-3xl group-hover:bg-atmajaya/30 transition-all duration-500"></div>
+                
+                <div class="relative z-10 p-8 flex flex-col justify-between h-full items-center text-center">
+                    <span class="px-3 py-1 rounded-full bg-atmajaya/90 text-white font-bold text-xs uppercase tracking-widest self-center">
+                        University
+                    </span>
+                    
+                    <!-- Floating contained Logo -->
+                    <div class="w-24 h-24 rounded-2xl bg-white/5 border border-white/15 p-2 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-500">
+                        <img src="https://i.imgur.com/e2nGryv.png" alt="Atma Jaya Logo" class="w-full h-full object-contain" onerror="this.src='https://placehold.co/150/fe5d41/ffffff?text=Atma+Jaya'">
+                    </div>
+
+                    <div>
+                        <h3 class="font-display text-xl font-black leading-tight text-white mb-3">Unika Atma Jaya</h3>
+                        <p class="text-xs text-slate-400 mb-4">Modern University Experience berkelas nasional dan dunia.</p>
+                        <a href="#atmajaya" class="inline-flex items-center space-x-2 text-atmajaya font-bold hover:text-white transition-colors group-hover:translate-x-2 duration-300">
+                            <span>Explore Topic</span> <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Basket (Image 2 Logo float) -->
+            <div class="group relative bg-slate-900/40 rounded-3xl border border-white/10 overflow-hidden transform-gpu transition-all duration-500 hover:border-basket/50 hover:shadow-2xl hover:shadow-basket/20 flex flex-col justify-between h-[380px]" 
+                 style="transform-style: preserve-3d;" data-tilt-card>
+                <div class="absolute inset-0 z-0 bg-gradient-to-b from-slate-900 via-slate-950 to-navy opacity-90"></div>
+                <div class="absolute top-[30%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-40 h-40 bg-basket/30 rounded-full blur-3xl group-hover:bg-basket/40 transition-all duration-500"></div>
+                
+                <div class="relative z-10 p-8 flex flex-col justify-between h-full items-center text-center">
+                    <span class="px-3 py-1 rounded-full bg-basket/90 text-white font-bold text-xs uppercase tracking-widest self-center">
+                        Sports
+                    </span>
+                    
+                    <!-- Floating contained Logo -->
+                    <div class="w-24 h-24 rounded-2xl bg-white/5 border border-white/15 p-2 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-500">
+                        <img src="https://i.imgur.com/idJMqBS.png" alt="Basket Logo" class="w-full h-full object-contain" onerror="this.src='https://placehold.co/150/3e2878/ffffff?text=Basketball'">
+                    </div>
+
+                    <div>
+                        <h3 class="font-display text-xl font-black leading-tight text-white mb-3">Basketball Development</h3>
+                        <p class="text-xs text-slate-400 mb-4">Mulai bakatmu dari hobi hingga prestasi nasional bergengsi.</p>
+                        <a href="#basket" class="inline-flex items-center space-x-2 text-purple-400 font-bold hover:text-white transition-colors group-hover:translate-x-2 duration-300">
+                            <span>Explore Topic</span> <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Renang Selam (Image 3 Logo float) -->
+            <div class="group relative bg-slate-900/40 rounded-3xl border border-white/10 overflow-hidden transform-gpu transition-all duration-500 hover:border-renang/50 hover:shadow-2xl hover:shadow-renang/20 flex flex-col justify-between h-[380px]" 
+                 style="transform-style: preserve-3d;" data-tilt-card>
+                <div class="absolute inset-0 z-0 bg-gradient-to-b from-slate-900 via-slate-950 to-navy opacity-90"></div>
+                <div class="absolute top-[30%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-40 h-40 bg-renang/20 rounded-full blur-3xl group-hover:bg-renang/30 transition-all duration-500"></div>
+                
+                <div class="relative z-10 p-8 flex flex-col justify-between h-full items-center text-center">
+                    <span class="px-3 py-1 rounded-full bg-renang/90 text-white font-bold text-xs uppercase tracking-widest self-center">
+                        Water Sports
+                    </span>
+                    
+                    <!-- Floating contained Logo -->
+                    <div class="w-24 h-24 rounded-2xl bg-white/5 border border-white/15 p-2 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-500">
+                        <img src="https://i.imgur.com/FmDGnY7.png" alt="Renang Selam Logo" class="w-full h-full object-contain" onerror="this.src='https://placehold.co/150/0090e7/ffffff?text=Diving'">
+                    </div>
+
+                    <div>
+                        <h3 class="font-display text-xl font-black leading-tight text-white mb-3">Swimming & Diving</h3>
+                        <p class="text-xs text-slate-400 mb-4">Unit Kegiatan olahraga tertua dengan instruktur profesional.</p>
+                        <a href="#renangselam" class="inline-flex items-center space-x-2 text-renang font-bold hover:text-white transition-colors group-hover:translate-x-2 duration-300">
+                            <span>Explore Topic</span> <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none">
+            <span class="text-xs uppercase tracking-widest text-slate-400 mb-2">Scroll kebawah</span>
+            <div class="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center p-1">
+                <div class="w-1.5 h-3 bg-white rounded-full animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 1: UNIVERSITAS KATOLIK INDONESIA ATMA JAYA -->
+    <section id="atmajaya" class="relative py-24 bg-white text-navy overflow-hidden">
+        <!-- Floating Red Accent Circle -->
+        <div class="absolute w-[300px] h-[300px] bg-atmajaya/5 rounded-full blur-3xl -top-10 -right-20 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <!-- Header Section with Color Accent fe5d41 -->
+            <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-16 gap-6 reveal">
+                <div>
+                    <span class="text-atmajaya font-extrabold uppercase tracking-widest text-sm inline-block mb-2">
+                        <i class="fa-solid fa-university mr-2"></i> Modern University Experience
+                    </span>
+                    <h2 class="font-display text-4xl md:text-5xl lg:text-6xl font-black tracking-tight leading-none text-navy">
+                        Universitas Katolik <br>Indonesia <span class="text-atmajaya">Atma Jaya</span>
+                    </h2>
+                </div>
+                <div class="flex flex-wrap gap-3">
+                    <button onclick="scrollToSection('faculties-grid-anchor')" class="bg-atmajaya hover:bg-navy text-white hover:shadow-lg hover:shadow-atmajaya/20 px-6 py-3 rounded-full font-bold text-sm transition-all duration-300 flex items-center gap-2">
+                        Explore Faculties <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <button onclick="openCampusLifeModal()" class="bg-navy hover:bg-atmajaya text-white hover:shadow-lg px-6 py-3 rounded-full font-bold text-sm transition-all duration-300 flex items-center gap-2">
+                        Campus Life <i class="fa-solid fa-sparkles"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- PICTURE COLLAGE GRID USING YOUR ACTUAL IMAGES -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-24 reveal">
+                <!-- Kampus (image 4.jpg) -->
+                <div class="group relative rounded-3xl overflow-hidden shadow-lg h-[320px] md:col-span-2 hover-zoom">
+                    <img src="https://i.imgur.com/LGQmy9Q.png" alt="Kampus Unika Atma Jaya" class="w-full h-full object-cover transition-transform duration-700" onerror="this.src='https://placehold.co/800x600/fe5d41/ffffff?text=Kampus+Atma+Jaya'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/30 to-transparent"></div>
+                    <div class="absolute bottom-6 left-6 text-white pr-6">
+                        <p class="text-xs uppercase tracking-widest text-atmajaya font-bold mb-1">Modern Campus</p>
+                        <h4 class="font-display text-xl font-bold">Unika Atma Jaya Semanggi, Pluit, & BSD Campus</h4>
+                    </div>
+                </div>
+
+                <!-- Mahasiswa (image 5.jpg) -->
+                <div class="group relative rounded-3xl overflow-hidden shadow-lg h-[320px] hover-zoom">
+                    <img src="https://i.imgur.com/G9bgoFO.png" alt="Mahasiswa Atma Jaya" class="w-full h-full object-cover transition-transform duration-700" onerror="this.src='https://placehold.co/400x300/fe5d41/ffffff?text=Mahasiswa'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/30 to-transparent"></div>
+                    <div class="absolute bottom-6 left-6 text-white pr-4">
+                        <p class="text-xs uppercase tracking-widest text-atmajaya font-bold mb-1">Students</p>
+                        <h4 class="font-display text-lg font-bold">Gen-Z Leaders</h4>
+                    </div>
+                </div>
+
+                <!-- Laboratorium (image 6.jpg) -->
+                <div class="group relative rounded-3xl overflow-hidden shadow-lg h-[320px] hover-zoom">
+                    <img src="https://i.imgur.com/cvFbsuD.png" alt="Laboratorium Atma Jaya" class="w-full h-full object-cover transition-transform duration-700" onerror="this.src='https://placehold.co/400x300/fe5d41/ffffff?text=Laboratorium'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/30 to-transparent"></div>
+                    <div class="absolute bottom-6 left-6 text-white pr-4">
+                        <p class="text-xs uppercase tracking-widest text-atmajaya font-bold mb-1">Technology</p>
+                        <h4 class="font-display text-lg font-bold">Scientific Research</h4>
+                    </div>
+                </div>
+
+                <!-- Perpustakaan (image 7.jpg) -->
+                <div class="group relative rounded-3xl overflow-hidden shadow-lg h-[360px] md:col-span-4 hover-zoom">
+                    <img src="https://i.imgur.com/LnE1aqJ.png" alt="Perpustakaan Atma Jaya" class="w-full h-full object-cover transition-transform duration-700" onerror="this.src='https://placehold.co/1200x500/fe5d41/ffffff?text=Perpustakaan+Atma+Jaya'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/20 to-transparent"></div>
+                    <div class="absolute bottom-8 left-8 text-white pr-8">
+                        <p class="text-xs uppercase tracking-widest text-atmajaya font-bold mb-1">Library & Hub</p>
+                        <h4 class="font-display text-2xl md:text-3xl font-black">Academic Resource Center</h4>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUBSECTION 1: ATMA JAYA IN NUMBERS -->
+            <div class="bg-slate-50 border border-slate-100 rounded-3xl p-8 md:p-12 mb-24 reveal">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-atmajaya text-xs font-bold uppercase tracking-widest">Growth & Impact</span>
+                    <h3 class="font-display text-3xl font-black text-navy mt-1">Atma Jaya dalam Angka</h3>
+                    <p class="text-sm text-slate-500 mt-2">Menelusuri statistik keunggulan dan kemajuan riset universitas global masa kini.</p>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-12" id="counter-section">
+                    <!-- Counter 1 -->
+                    <div class="text-center">
+                        <div class="font-display text-3xl sm:text-4xl md:text-5xl font-black text-atmajaya mb-2 flex justify-center items-center">
+                            <span class="counter-val" data-target="10000">0</span><span>+</span>
+                        </div>
+                        <p class="text-xs md:text-sm font-semibold uppercase tracking-widest text-navy">Mahasiswa Aktif</p>
+                    </div>
+                    <!-- Counter 2 -->
+                    <div class="text-center">
+                        <div class="font-display text-3xl sm:text-4xl md:text-5xl font-black text-atmajaya mb-2 flex justify-center items-center">
+                            <span class="counter-val" data-target="455">0</span><span>+</span>
+                        </div>
+                        <p class="text-xs md:text-sm font-semibold uppercase tracking-widest text-navy">Faculty Members</p>
+                    </div>
+                    <!-- Counter 3 -->
+                    <div class="text-center">
+                        <div class="font-display text-3xl sm:text-4xl md:text-5xl font-black text-atmajaya mb-2 flex justify-center items-center">
+                            <span class="counter-val" data-target="700">0</span><span>+</span>
+                        </div>
+                        <p class="text-xs md:text-sm font-semibold uppercase tracking-widest text-navy">Publikasi Ilmiah / Tahun</p>
+                    </div>
+                    <!-- Counter 4 -->
+                    <div class="text-center">
+                        <div class="font-display text-3xl sm:text-4xl md:text-5xl font-black text-atmajaya mb-2 flex justify-center items-center">
+                            <span class="counter-val" data-target="350">0</span><span>+</span>
+                        </div>
+                        <p class="text-xs md:text-sm font-semibold uppercase tracking-widest text-navy">Penelitian / Tahun</p>
+                    </div>
+                    <!-- Counter 5 -->
+                    <div class="text-center">
+                        <div class="font-display text-3xl sm:text-4xl md:text-5xl font-black text-atmajaya mb-2 flex justify-center items-center">
+                            <span class="counter-val" data-target="300">0</span><span>+</span>
+                        </div>
+                        <p class="text-xs md:text-sm font-semibold uppercase tracking-widest text-navy">Program Pengabdian</p>
+                    </div>
+                    <!-- Counter 6 -->
+                    <div class="text-center">
+                        <div class="font-display text-3xl sm:text-4xl md:text-5xl font-black text-atmajaya mb-2 flex justify-center items-center">
+                            <span>Rp </span><span class="counter-val" data-target="30">0</span><span>M+</span>
+                        </div>
+                        <p class="text-xs md:text-sm font-semibold uppercase tracking-widest text-navy">Beasiswa Diberikan</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUBSECTION 2: WHY ATMA JAYA? -->
+            <div class="mb-24 reveal">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-atmajaya text-xs font-bold uppercase tracking-widest">Atma Jaya Advantage</span>
+                    <h3 class="font-display text-3xl md:text-4xl font-black text-navy mt-1">Mengapa Memilih Atma Jaya?</h3>
+                    <p class="text-sm text-slate-500 mt-2">Dapatkan pondasi keilmuan modern berdaya saing global untuk karir impian Anda.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Why Card 1 -->
+                    <div class="group relative bg-white border border-slate-100 hover:border-atmajaya/30 rounded-3xl p-8 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-atmajaya/10 text-atmajaya flex justify-center items-center text-xl mb-6 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-award"></i>
+                            </div>
+                            <h4 class="font-display text-xl font-bold text-navy mb-2">Academic Excellence</h4>
+                            <p class="text-sm text-slate-500 leading-relaxed">Akreditasi unggul dan rekognisi dari lembaga penjaminan mutu nasional serta internasional.</p>
+                        </div>
+                    </div>
+                    <!-- Why Card 2 -->
+                    <div class="group relative bg-white border border-slate-100 hover:border-atmajaya/30 rounded-3xl p-8 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-atmajaya/10 text-atmajaya flex justify-center items-center text-xl mb-6 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-earth-americas"></i>
+                            </div>
+                            <h4 class="font-display text-xl font-bold text-navy mb-2">Global Partnerships</h4>
+                            <p class="text-sm text-slate-500 leading-relaxed">Hubungan kuat dan kerja sama strategis dengan berbagai universitas kelas dunia di Asia, Eropa, dan Amerika.</p>
+                        </div>
+                    </div>
+                    <!-- Why Card 3 -->
+                    <div class="group relative bg-white border border-slate-100 hover:border-atmajaya/30 rounded-3xl p-8 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-atmajaya/10 text-atmajaya flex justify-center items-center text-xl mb-6 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-flask"></i>
+                            </div>
+                            <h4 class="font-display text-xl font-bold text-navy mb-2">Research Driven</h4>
+                            <p class="text-sm text-slate-500 leading-relaxed">Fokus optimal pada riset multidisipliner dan inovasi sains-teknologi bernilai guna tinggi.</p>
+                        </div>
+                    </div>
+                    <!-- Why Card 4 -->
+                    <div class="group relative bg-white border border-slate-100 hover:border-atmajaya/30 rounded-3xl p-8 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-atmajaya/10 text-atmajaya flex justify-center items-center text-xl mb-6 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-brain"></i>
+                            </div>
+                            <h4 class="font-display text-xl font-bold text-navy mb-2">AI & Future Skills</h4>
+                            <p class="text-sm text-slate-500 leading-relaxed">Integrasi kurikulum berbasis kecerdasan buatan, teknologi mutakhir, dan kompetensi masa depan.</p>
+                        </div>
+                    </div>
+                    <!-- Why Card 5 -->
+                    <div class="group relative bg-white border border-slate-100 hover:border-atmajaya/30 rounded-3xl p-8 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-atmajaya/10 text-atmajaya flex justify-center items-center text-xl mb-6 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-hand-holding-dollar"></i>
+                            </div>
+                            <h4 class="font-display text-xl font-bold text-navy mb-2">Scholarships</h4>
+                            <p class="text-sm text-slate-500 leading-relaxed">Program beasiswa studi yang inklusif untuk mendorong talenta-talenta luar biasa mewujudkan impiannya.</p>
+                        </div>
+                    </div>
+                    <!-- Why Card 6 -->
+                    <div class="group relative bg-white border border-slate-100 hover:border-atmajaya/30 rounded-3xl p-8 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-atmajaya/10 text-atmajaya flex justify-center items-center text-xl mb-6 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-user-astronaut"></i>
+                            </div>
+                            <h4 class="font-display text-xl font-bold text-navy mb-2">Career Development</h4>
+                            <p class="text-sm text-slate-500 leading-relaxed">Career Development Center mandiri guna mematangkan kesiapan kerja mahasiswa langsung ke industri global.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUBSECTION 3: FACULTIES (HEXAGON CARD GRID) -->
+            <div class="mb-24 reveal" id="faculties-grid-anchor">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-atmajaya text-xs font-bold uppercase tracking-widest">Sains & Sosial</span>
+                    <h3 class="font-display text-3xl md:text-4xl font-black text-navy mt-1">Sembilan Fakultas Unggulan</h3>
+                    <p class="text-sm text-slate-500 mt-2">Silahkan letakkan kursor atau klik pada salah satu bentuk Hexagon untuk menelusuri detail program studi.</p>
+                </div>
+
+                <!-- Hexagon Layout Grid (Supports 9 major faculties, 6 interactive on hover + nested modal) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 max-w-5xl mx-auto">
+                    <!-- Faculty 1: Bisnis dan Inovasi Sosial -->
+                    <div class="relative group cursor-pointer" onclick="openFacultyModal(1)">
+                        <div class="hexagon w-full aspect-[1/1.1] bg-slate-100 group-hover:bg-atmajaya/10 flex flex-col justify-center items-center p-8 border-2 border-transparent group-hover:border-atmajaya/30 transition-all duration-500 relative overflow-hidden">
+                            <div class="text-center relative z-10 transition-all duration-300 group-hover:scale-95 group-hover:opacity-0">
+                                <i class="fa-solid fa-briefcase text-3xl text-atmajaya mb-3"></i>
+                                <h4 class="font-display text-base font-bold text-navy leading-tight">Fakultas Bisnis & Inovasi Sosial</h4>
+                            </div>
+                            
+                            <!-- Hovering Image state -->
+                            <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-500 rounded-lg overflow-hidden scale-110 group-hover:scale-100">
+                                <img src="https://i.imgur.com/1piDEAu.png" alt="Bisnis & Inovasi Sosial" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x450/fe5d41/ffffff?text=Bisnis'">
+                                <div class="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/60 to-transparent"></div>
+                                <div class="absolute bottom-6 left-4 right-4 text-center text-white z-10">
+                                    <h5 class="font-display font-bold text-sm uppercase tracking-wider mb-1 text-atmajaya">Bisnis & Inovasi</h5>
+                                    <span class="px-3 py-1 bg-white/10 hover:bg-white text-white hover:text-navy rounded-full text-[9px] font-bold transition-all border border-white/20">Klik Detail</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Faculty 2: Pendidikan dan Bahasa -->
+                    <div class="relative group cursor-pointer" onclick="openFacultyModal(2)">
+                        <div class="hexagon w-full aspect-[1/1.1] bg-slate-100 group-hover:bg-atmajaya/10 flex flex-col justify-center items-center p-8 border-2 border-transparent group-hover:border-atmajaya/30 transition-all duration-500 relative overflow-hidden">
+                            <div class="text-center relative z-10 transition-all duration-300 group-hover:scale-95 group-hover:opacity-0">
+                                <i class="fa-solid fa-language text-3xl text-atmajaya mb-3"></i>
+                                <h4 class="font-display text-base font-bold text-navy leading-tight">Fakultas Pendidikan & Bahasa</h4>
+                            </div>
+                            
+                            <!-- Hovering Image state -->
+                            <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-500 rounded-lg overflow-hidden scale-110 group-hover:scale-100">
+                                <img src="https://i.imgur.com/T5VYAY0.png" alt="Pendidikan & Bahasa" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x450/fe5d41/ffffff?text=Bahasa'">
+                                <div class="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/60 to-transparent"></div>
+                                <div class="absolute bottom-6 left-4 right-4 text-center text-white z-10">
+                                    <h5 class="font-display font-bold text-sm uppercase tracking-wider mb-1 text-atmajaya">Pendidikan & Bahasa</h5>
+                                    <span class="px-3 py-1 bg-white/10 hover:bg-white text-white hover:text-navy rounded-full text-[9px] font-bold transition-all border border-white/20">Klik Detail</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Faculty 3: Biosains, Teknologi dan Inovasi -->
+                    <div class="relative group cursor-pointer" onclick="openFacultyModal(3)">
+                        <div class="hexagon w-full aspect-[1/1.1] bg-slate-100 group-hover:bg-atmajaya/10 flex flex-col justify-center items-center p-8 border-2 border-transparent group-hover:border-atmajaya/30 transition-all duration-500 relative overflow-hidden">
+                            <div class="text-center relative z-10 transition-all duration-300 group-hover:scale-95 group-hover:opacity-0">
+                                <i class="fa-solid fa-microscope text-3xl text-atmajaya mb-3"></i>
+                                <h4 class="font-display text-base font-bold text-navy leading-tight">Fakultas Biosains & Teknologi</h4>
+                                </div>
+                            
+                            <!-- Hovering Image state -->
+                            <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-500 rounded-lg overflow-hidden scale-110 group-hover:scale-100">
+                                <img src="https://i.imgur.com/W69A4Je.png" alt="Biosains & Teknologi" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x450/fe5d41/ffffff?text=Sains'">
+                                <div class="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/60 to-transparent"></div>
+                                <div class="absolute bottom-6 left-4 right-4 text-center text-white z-10">
+                                    <h5 class="font-display font-bold text-sm uppercase tracking-wider mb-1 text-atmajaya">Biosains & Teknologi</h5>
+                                    <span class="px-3 py-1 bg-white/10 hover:bg-white text-white hover:text-navy rounded-full text-[9px] font-bold transition-all border border-white/20">Klik Detail</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Faculty 4: Hukum -->
+                    <div class="relative group cursor-pointer" onclick="openFacultyModal(4)">
+                        <div class="hexagon w-full aspect-[1/1.1] bg-slate-100 group-hover:bg-atmajaya/10 flex flex-col justify-center items-center p-8 border-2 border-transparent group-hover:border-atmajaya/30 transition-all duration-500 relative overflow-hidden">
+                            <div class="text-center relative z-10 transition-all duration-300 group-hover:scale-95 group-hover:opacity-0">
+                                <i class="fa-solid fa-scale-balanced text-3xl text-atmajaya mb-3"></i>
+                                <h4 class="font-display text-base font-bold text-navy leading-tight">Fakultas Hukum</h4>
+                                </div>
+                            
+                            <!-- Hovering Image state -->
+                            <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-500 rounded-lg overflow-hidden scale-110 group-hover:scale-100">
+                                <img src="https://i.imgur.com/rEVD70a.png" alt="Fakultas Hukum" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x450/fe5d41/ffffff?text=Hukum'">
+                                <div class="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/60 to-transparent"></div>
+                                <div class="absolute bottom-6 left-4 right-4 text-center text-white z-10">
+                                    <h5 class="font-display font-bold text-sm uppercase tracking-wider mb-1 text-atmajaya">Fakultas Hukum</h5>
+                                    <span class="px-3 py-1 bg-white/10 hover:bg-white text-white hover:text-navy rounded-full text-[9px] font-bold transition-all border border-white/20">Klik Detail</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Faculty 5: Kedokteran dan Ilmu Kesehatan -->
+                    <div class="relative group cursor-pointer" onclick="openFacultyModal(5)">
+                        <div class="hexagon w-full aspect-[1/1.1] bg-slate-100 group-hover:bg-atmajaya/10 flex flex-col justify-center items-center p-8 border-2 border-transparent group-hover:border-atmajaya/30 transition-all duration-500 relative overflow-hidden">
+                            <div class="text-center relative z-10 transition-all duration-300 group-hover:scale-95 group-hover:opacity-0">
+                                <i class="fa-solid fa-user-doctor text-3xl text-atmajaya mb-3"></i>
+                                <h4 class="font-display text-base font-bold text-navy leading-tight">Fakultas Kedokteran & Kesehatan</h4>
+                                </div>
+                            
+                            <!-- Hovering Image state -->
+                            <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-500 rounded-lg overflow-hidden scale-110 group-hover:scale-100">
+                                <img src="https://i.imgur.com/9wAUN9F.png" alt="Kedokteran & Kesehatan" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x450/fe5d41/ffffff?text=Medis'">
+                                <div class="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/60 to-transparent"></div>
+                                <div class="absolute bottom-6 left-4 right-4 text-center text-white z-10">
+                                    <h5 class="font-display font-bold text-sm uppercase tracking-wider mb-1 text-atmajaya">Kedokteran & Kesehatan</h5>
+                                    <span class="px-3 py-1 bg-white/10 hover:bg-white text-white hover:text-navy rounded-full text-[9px] font-bold transition-all border border-white/20">Klik Detail</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Faculty 6: Psikologi -->
+                    <div class="relative group cursor-pointer" onclick="openFacultyModal(6)">
+                        <div class="hexagon w-full aspect-[1/1.1] bg-slate-100 group-hover:bg-atmajaya/10 flex flex-col justify-center items-center p-8 border-2 border-transparent group-hover:border-atmajaya/30 transition-all duration-500 relative overflow-hidden">
+                            <div class="text-center relative z-10 transition-all duration-300 group-hover:scale-95 group-hover:opacity-0">
+                                <i class="fa-solid fa-brain text-3xl text-atmajaya mb-3"></i>
+                                <h4 class="font-display text-base font-bold text-navy leading-tight">Fakultas Psikologi</h4>
+                                </div>
+                            
+                            <!-- Hovering Image state -->
+                            <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-500 rounded-lg overflow-hidden scale-110 group-hover:scale-100">
+                                <img src="https://i.imgur.com/ylBXXjw_d.webp?maxwidth=760&fidelity=grand" alt="Fakultas Psikologi" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x450/fe5d41/ffffff?text=Psikologi'">
+                                <div class="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/60 to-transparent"></div>
+                                <div class="absolute bottom-6 left-4 right-4 text-center text-white z-10">
+                                    <h5 class="font-display font-bold text-sm uppercase tracking-wider mb-1 text-atmajaya">Fakultas Psikologi</h5>
+                                    <span class="px-3 py-1 bg-white/10 hover:bg-white text-white hover:text-navy rounded-full text-[9px] font-bold transition-all border border-white/20">Klik Detail</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BACK TO TOP ATMA JAYA -->
+            <div class="flex justify-center mt-12">
+                <a href="#hero" class="text-xs uppercase tracking-widest text-slate-400 font-bold hover:text-atmajaya transition-colors">
+                    <i class="fa-solid fa-arrow-up-long mr-2"></i> Kembali Ke Atas
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: BASKETBALL DEVELOPMENT -->
+    <section id="basket" class="relative py-28 bg-navy text-white overflow-hidden">
+        <!-- Floating purple element -->
+        <div class="absolute w-[350px] h-[350px] bg-basket/15 rounded-full blur-3xl -bottom-10 -left-20 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <!-- Header Section with Purple Accent 3e2878 -->
+            <div class="text-center md:text-left max-w-3xl mb-16 reveal">
+                <span class="text-purple-400 font-extrabold uppercase tracking-widest text-sm inline-block mb-2">
+                    <i class="fa-solid fa-basketball mr-2"></i> Basketball Development
+                </span>
+                <h2 class="font-display text-4xl md:text-5xl lg:text-6xl font-black tracking-tight leading-none">
+                    Unleash Your <br class="hidden md:inline">Basketball Potential
+                </h2>
+            </div>
+
+            <!-- TWO COLUMN HERO-STYLE UKM DETAILS WITH RESPONSIVE IMAGE 2 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-24 reveal">
+                <!-- UKM Logo and Logo Container (Image 2) -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative group w-72 h-72 sm:w-80 sm:h-80 rounded-full bg-slate-900 border-2 border-white/10 flex justify-center items-center shadow-2xl overflow-hidden">
+                        <img src="https://i.imgur.com/ShHVzM6.png" alt="UKM Basket Atma Jaya" class="w-2/3 h-2/3 object-contain z-10 transition-transform duration-500 group-hover:scale-110" onerror="this.src='https://placehold.co/400x400/3e2878/ffffff?text=Basketball+UKM'">
+                        <!-- Animated background circle glow -->
+                        <div class="absolute w-5/6 h-5/6 bg-basket/20 rounded-full blur-2xl group-hover:bg-basket/40 transition-all duration-500"></div>
+                    </div>
+                </div>
+
+                <!-- Hover Details Explainer Card -->
+                <div class="lg:col-span-7">
+                    <div class="group relative bg-white/5 border border-white/10 hover:border-basket/45 rounded-3xl p-8 md:p-10 transition-all duration-500 hover:shadow-2xl hover:shadow-basket/15">
+                        <h3 class="font-display text-2xl font-bold mb-4 text-purple-300">UKM Bola Basket Unika Atma Jaya</h3>
+                        <!-- Long hover description text as requested -->
+                        <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                            UKM basket kami dimulai dari tahun 2001, dengan tujuannya sebagai wadah bagi para mahasiswa/i Unika Atma Jaya yang ingin mengembangkan hobi dan bakat mereka di bidang olahraga basket. Mulai dari masuk sebagai pemain tingkat universitas ataupun pengurus organisasi, disini kita nggak cuma sekedar organisasi olahraga saja, melainkan kita belajar banyak hal seperti mengelola waktu, kreativitas, dan hubungan sosial.
+                        </p>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                            UKM Basket juga punya berbagai event lho! Mulai dari makrab, abastalk, abaschamp faculty, serta abascamp University. Khusus abascamp University, di akhir acara kami biasanya mengadakan pentas seni yang diisi oleh mahasiswa/i Atma Jaya yang berbakat di bidang musik. Nah yang lebih menarik di event ini, kami juga mengundang beberapa pemain ataupun pelatih profesional.
+                        </p>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Selain itu, UKM Basket Atma Jaya juga memiliki fasilitas yang memadai berstandar PERBASI mulai dari lapangan basket, ring, bola, dll. UKM Basket juga merupakan bagian dari sekretariat bersama. Kami juga punya segudang prestasi, salah satunya yaitu kita pernah menjadi semifinalis Liga Mahasiswa dan juara 2 di Untar Cup. Itulah dia perkenalan dari UKM kami, UKM BOLA BASKET ATMA JAYA, WE ARE ONE FAMILY.
+                        </p>
+                        <div class="mt-6 flex flex-wrap gap-2 items-center text-xs font-bold text-purple-400">
+                            <span class="px-3 py-1 bg-basket/30 rounded-full">EST. 2001</span>
+                            <span class="px-3 py-1 bg-basket/30 rounded-full">SEMIFINALIS LIGA MAHASISWA</span>
+                            <span class="px-3 py-1 bg-basket/30 rounded-full">WE ARE ONE FAMILY</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WHAT YOU'LL LEARN: 4 LEARNING PATHS -->
+            <div class="reveal">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <span class="text-purple-400 text-xs font-bold uppercase tracking-widest">Syllabus & Curriculum</span>
+                    <h3 class="font-display text-3xl font-black mt-1">What You'll Learn</h3>
+                    <p class="text-sm text-slate-400 mt-2">Kurikulum development kami tersusun secara sistematis demi mengasah kapabilitas teknis dan taktis.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Path 1: Fundamental Skills (image 8.jpg) -->
+                    <div class="group relative rounded-3xl overflow-hidden h-[420px] shadow-2xl hover:shadow-basket/25 hover:-translate-y-2 transition-all duration-500">
+                        <img src="https://i.imgur.com/oijWU4P.png" alt="Fundamental Skills" class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-60 transition-opacity duration-500" onerror="this.src='https://placehold.co/400x600/3e2878/ffffff?text=Fundamental+Skills'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/50 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 right-6 z-10">
+                            <span class="px-2.5 py-1 bg-basket text-[10px] font-bold rounded-full uppercase tracking-wider mb-3 inline-block">Path 1</span>
+                            <h4 class="font-display text-xl font-bold mb-3 text-purple-300">Fundamental Skills</h4>
+                            <ul class="text-xs text-slate-300 space-y-2 font-medium">
+                                <li><i class="fa-solid fa-circle-check text-purple-400 mr-2"></i> Dribbling Technique</li>
+                                <li><i class="fa-solid fa-circle-check text-purple-400 mr-2"></i> Precision Passing</li>
+                                <li><i class="fa-solid fa-circle-check text-purple-400 mr-2"></i> Shooting Form</li>
+                                <li><i class="fa-solid fa-circle-check text-purple-400 mr-2"></i> Layup Precision</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Path 2: Tactical Skills (image 9.jpg) -->
+                    <div class="group relative rounded-3xl overflow-hidden h-[420px] shadow-2xl hover:shadow-basket/25 hover:-translate-y-2 transition-all duration-500">
+                        <img src="https://i.imgur.com/iThCMNd.png" alt="Tactical Skills" class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-60 transition-opacity duration-500" onerror="this.src='https://placehold.co/400x600/3e2878/ffffff?text=Tactical+Skills'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/50 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 right-6 z-10">
+                            <span class="px-2.5 py-1 bg-basket text-[10px] font-bold rounded-full uppercase tracking-wider mb-3 inline-block">Path 2</span>
+                            <h4 class="font-display text-xl font-bold mb-3 text-purple-300">Tactical Skills</h4>
+                            <ul class="text-xs text-slate-300 space-y-2 font-medium">
+                                <li><i class="fa-solid fa-circle-check text-purple-400 mr-2"></i> Pick and Roll Mastery</li>
+                                <li><i class="fa-solid fa-circle-check text-purple-400 mr-2"></i> Zone Defense Coordination</li>
+                                <li><i class="fa-solid fa-circle-check text-purple-400 mr-2"></i> Fast Break Execution</li>
+                                <li><i class="fa-solid fa-circle-check text-purple-400 mr-2"></i> Offensive Systems</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Path 3: Athletic Development (image 10.jpg) -->
+                    <div class="group relative rounded-3xl overflow-hidden h-[420px] shadow-2xl hover:shadow-basket/25 hover:-translate-y-2 transition-all duration-500">
+                        <img src="https://i.imgur.com/xYhetrI.png" alt="Athletic Development" class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-60 transition-opacity duration-500" onerror="this.src='https://placehold.co/400x600/3e2878/ffffff?text=Athletic+Development'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/50 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 right-6 z-10">
+                            <span class="px-2.5 py-1 bg-basket text-[10px] font-bold rounded-full uppercase tracking-wider mb-3 inline-block">Path 3</span>
+                            <h4 class="font-display text-xl font-bold mb-3 text-purple-300">Athletic Dev</h4>
+                            <ul class="text-xs text-slate-300 space-y-2 font-medium">
+                                <li><i class="fa-solid fa-circle-check text-purple-400 mr-2"></i> Vertical Jump Power</li>
+                                <li><i class="fa-solid fa-circle-check text-purple-400 mr-2"></i> Agility & Footwork</li>
+                                <li><i class="fa-solid fa-circle-check text-purple-400 mr-2"></i> Sprint Speed</li>
+                                <li><i class="fa-solid fa-circle-check text-purple-400 mr-2"></i> Strength Conditioning</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Path 4: Mentality (Premium glass illustration) -->
+                    <div class="group relative rounded-3xl overflow-hidden h-[420px] shadow-2xl border border-white/10 hover:border-basket/40 bg-slate-900/40 hover:-translate-y-2 transition-all duration-500">
+                        <img src="https://i.imgur.com/nYZ740c.png" alt="Mentality" class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-60 transition-opacity duration-500" onerror="this.src='https://placehold.co/400x600/3e2878/ffffff?text=Athletic+Development'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/70 to-transparent z-0"></div>
+                        <div class="absolute bottom-6 left-6 right-6 z-10">
+                            <span class="px-2.5 py-1 bg-basket text-[10px] font-bold rounded-full uppercase tracking-wider mb-3 inline-block">Path 4</span>
+                            <h4 class="font-display text-xl font-bold mb-3 text-purple-300">Mentality</h4>
+                            <ul class="text-xs text-slate-300 space-y-2 font-medium">
+                                <li><i class="fa-solid fa-circle-check text-purple-400 mr-2"></i> Leadership Vision</li>
+                                <li><i class="fa-solid fa-circle-check text-purple-400 mr-2"></i> Elite Teamwork</li>
+                                <li><i class="fa-solid fa-circle-check text-purple-400 mr-2"></i> Decision Making</li>
+                                <li><i class="fa-solid fa-circle-check text-purple-400 mr-2"></i> Elite Game IQ</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: SWIMMING & DIVING -->
+    <section id="renangselam" class="relative py-28 bg-white text-navy overflow-hidden">
+        <!-- Floating blue bubble orbs inside bg -->
+        <div class="absolute inset-0 pointer-events-none" id="bubbles-container"></div>
+        <div class="absolute w-[350px] h-[350px] bg-renang/5 rounded-full blur-3xl top-1/3 right-10 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <!-- Header Section with Blue Accent 0090e7 -->
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6 reveal">
+                <div>
+                    <span class="text-renang font-extrabold uppercase tracking-widest text-sm inline-block mb-2">
+                        <i class="fa-solid fa-water mr-2"></i> Swimming & Diving
+                    </span>
+                    <h2 class="font-display text-4xl md:text-5xl lg:text-6xl font-black tracking-tight leading-none text-navy">
+                        Drown Your Limits, <br><span class="text-renang">Explore The Depths</span>
+                    </h2>
+                </div>
+            </div>
+
+            <!-- TWO COLUMN HERO-STYLE UKM DETAILS WITH RESPONSIVE IMAGE 3 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-24 reveal">
+                <!-- UKM Logo and Logo Container (Image 3) -->
+                <div class="lg:col-span-5 flex justify-center lg:order-2">
+                    <div class="relative group w-72 h-72 sm:w-80 sm:h-80 rounded-full bg-slate-100 border-2 border-slate-200 flex justify-center items-center shadow-2xl overflow-hidden">
+                        <img src="https://i.imgur.com/oJvm0EM.png" alt="UKM Renang Selam Atma Jaya" class="w-2/3 h-2/3 object-contain z-10 transition-transform duration-500 group-hover:scale-110" onerror="this.src='https://placehold.co/400x400/0090e7/ffffff?text=Renang+Selam+UKM'">
+                        <div class="absolute w-5/6 h-5/6 bg-renang/10 rounded-full blur-2xl group-hover:bg-renang/20 transition-all duration-500"></div>
+                    </div>
+                </div>
+
+                <!-- Hover Details Explainer Card -->
+                <div class="lg:col-span-7 lg:order-1">
+                    <div class="group relative bg-slate-50 border border-slate-100 hover:border-renang/40 rounded-3xl p-8 md:p-10 transition-all duration-500 hover:shadow-2xl">
+                        <h3 class="font-display text-2xl font-bold mb-4 text-renang">UKM Renang Selam Unika Atma Jaya</h3>
+                        <!-- Long hover description text as requested -->
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                            UKM Renang Selam merupakan salah satu Unit Kegiatan di bidang Olahraga tertua di Unika Atma Jaya yang didirikan pada tahun 1991. UKM Renang Selam memiliki 2 divisi peminatan yaitu Renang dan Selam yang akan dilatih oleh instruktur profesional. Banyak sekali perlombaan dan kejuaraan yang telah dimenangkan oleh UKM Renang Selam dan perlombaan tersebut dapat diikuti oleh setiap anggota UKM Renang Selam. 
+                        </p>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Mulai dari program berenang terarah, sertifikasi lisensi diving internasional, hingga latihan kelayakan fisik underwater terakreditasi langsung oleh para ahli berlisensi resmi.
+                        </p>
+                        <div class="mt-6 flex items-center space-x-3 text-xs font-bold text-renang">
+                            <span class="px-3 py-1 bg-renang/10 rounded-full">EST. 1991</span>
+                            <span class="px-3 py-1 bg-renang/10 rounded-full">ESTABLISHED WATER HUB</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- INTERACTIVE TRAINING PATHS (SWIMMING & DIVING) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-24 reveal">
+                <!-- Swimming Skills -->
+                <div class="group relative overflow-hidden bg-slate-50 border border-slate-100 rounded-3xl p-8 hover:shadow-2xl transition-all duration-500 hover:-translate-y-1">
+                    <!-- Background Hovering Image with slightly dark accent -->
+                    <div class="absolute inset-0 bg-cover bg-center opacity-0 group-hover:opacity-100 transition-all duration-750 z-0 scale-105 group-hover:scale-100" style="background-image: url('https://i.imgur.com/8820y0Q.png');" onerror="this.style.backgroundImage='url(\'https://images.unsplash.com/photo-1530541930197-ff16ac917b0e?auto=format&fit=crop&w=800&q=80\')'"></div>
+                    <!-- Dark Accent Overlay -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/95 to-navy/60 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10"></div>
+                    
+                    <!-- Content Wrapper to stay above background layers -->
+                    <div class="relative z-20 transition-all duration-300">
+                        <div class="w-12 h-12 bg-renang/10 text-renang rounded-2xl flex justify-center items-center text-2xl mb-6 group-hover:bg-white/20 group-hover:text-white transition-colors duration-300">
+                            <i class="fa-solid fa-person-swimming"></i>
+                        </div>
+                        <h3 class="font-display text-2xl font-black text-navy mb-4 group-hover:text-white transition-colors duration-300">Swimming Skills</h3>
+                        <p class="text-sm text-slate-500 mb-6 group-hover:text-slate-300 transition-colors duration-300">Kuasai teknik gaya renang berstandar olimpiade bersama instruktur profesional kami.</p>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-white border border-slate-100 rounded-2xl p-4 flex items-center space-x-3 hover:border-renang/30 group-hover:bg-white/5 group-hover:border-white/10 group-hover:hover:bg-white/15 group-hover:hover:border-white/20 transition-all duration-300 cursor-pointer">
+                                <i class="fa-solid fa-droplet text-renang group-hover:text-blue-400"></i>
+                                <span class="text-xs sm:text-sm font-bold text-navy group-hover:text-white">Freestyle</span>
+                            </div>
+                            <div class="bg-white border border-slate-100 rounded-2xl p-4 flex items-center space-x-3 hover:border-renang/30 group-hover:bg-white/5 group-hover:border-white/10 group-hover:hover:bg-white/15 group-hover:hover:border-white/20 transition-all duration-300 cursor-pointer">
+                                <i class="fa-solid fa-droplet text-renang group-hover:text-blue-400"></i>
+                                <span class="text-xs sm:text-sm font-bold text-navy group-hover:text-white">Breaststroke</span>
+                            </div>
+                            <div class="bg-white border border-slate-100 rounded-2xl p-4 flex items-center space-x-3 hover:border-renang/30 group-hover:bg-white/5 group-hover:border-white/10 group-hover:hover:bg-white/15 group-hover:hover:border-white/20 transition-all duration-300 cursor-pointer">
+                                <i class="fa-solid fa-droplet text-renang group-hover:text-blue-400"></i>
+                                <span class="text-xs sm:text-sm font-bold text-navy group-hover:text-white">Backstroke</span>
+                            </div>
+                            <div class="bg-white border border-slate-100 rounded-2xl p-4 flex items-center space-x-3 hover:border-renang/30 group-hover:bg-white/5 group-hover:border-white/10 group-hover:hover:bg-white/15 group-hover:hover:border-white/20 transition-all duration-300 cursor-pointer">
+                                <i class="fa-solid fa-droplet text-renang group-hover:text-blue-400"></i>
+                                <span class="text-xs sm:text-sm font-bold text-navy group-hover:text-white">Butterfly</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Diving Skills -->
+                <div class="group relative overflow-hidden bg-slate-50 border border-slate-100 rounded-3xl p-8 hover:shadow-2xl transition-all duration-500 hover:-translate-y-1">
+                    <!-- Background Hovering Image with slightly dark accent -->
+                    <div class="absolute inset-0 bg-cover bg-center opacity-0 group-hover:opacity-100 transition-all duration-750 z-0 scale-105 group-hover:scale-100" style="background-image: url('https://i.imgur.com/iLY3kEG.png');" onerror="this.style.backgroundImage='url(\'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80\')'"></div>
+                    <!-- Dark Accent Overlay -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/95 to-navy/60 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10"></div>
+                    
+                    <!-- Content Wrapper to stay above background layers -->
+                    <div class="relative z-20 transition-all duration-300">
+                        <div class="w-12 h-12 bg-renang/10 text-renang rounded-2xl flex justify-center items-center text-2xl mb-6 group-hover:bg-white/20 group-hover:text-white transition-colors duration-300">
+                            <!-- Premium Inline SVG Snorkeling Mask Illustration -->
+                            <svg class="w-7 h-7 transition-colors duration-300" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <!-- Mask Frame / Goggles (Kacamata Selam) -->
+                                <rect x="2" y="11" width="19" height="10" rx="3.5" />
+                                <!-- Nose Pocket (Pelindung Hidung) -->
+                                <path d="M8.5 17.5l3 3.5 3-3.5" />
+                                <!-- Inner Glass Separator Line (Pemisah Lensa) -->
+                                <path d="M11.5 11v6.5" />
+                                <!-- Snorkel Pipe (Pipa Udara Samping) -->
+                                <path d="M25 5v14c0 3-1.5 5-4.5 5h-2.5" />
+                                <!-- Snorkel Mouthpiece (Bagian Gigit Snorkel) -->
+                                <path d="M18 22v3" />
+                                <!-- Mask Strap Attachments (Kait Tali Kacamata) -->
+                                <path d="M2 16h-1" />
+                                <path d="M21 16h1" />
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-2xl font-black text-navy mb-4 group-hover:text-white transition-colors duration-300">Diving Skills</h3>
+                        <p class="text-sm text-slate-500 mb-6 group-hover:text-slate-300 transition-colors duration-300">Ambil bagian dalam navigasi kedalaman laut dan penjelajahan terumbu karang laut dalam.</p>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-white border border-slate-100 rounded-2xl p-4 flex items-center space-x-3 hover:border-renang/30 group-hover:bg-white/5 group-hover:border-white/10 group-hover:hover:bg-white/15 group-hover:hover:border-white/20 transition-all duration-300 cursor-pointer">
+                                <i class="fa-solid fa-shield text-renang group-hover:text-blue-400"></i>
+                                <span class="text-xs sm:text-sm font-bold text-navy group-hover:text-white">Diving Safety</span>
+                            </div>
+                            <div class="bg-white border border-slate-100 rounded-2xl p-4 flex items-center space-x-3 hover:border-renang/30 group-hover:bg-white/5 group-hover:border-white/10 group-hover:hover:bg-white/15 group-hover:hover:border-white/20 transition-all duration-300 cursor-pointer">
+                                <i class="fa-solid fa-wind text-renang group-hover:text-blue-400"></i>
+                                <span class="text-xs sm:text-sm font-bold text-navy group-hover:text-white">Equalization</span>
+                            </div>
+                            <div class="bg-white border border-slate-100 rounded-2xl p-4 flex items-center space-x-3 hover:border-renang/30 group-hover:bg-white/5 group-hover:border-white/10 group-hover:hover:bg-white/15 group-hover:hover:border-white/20 transition-all duration-300 cursor-pointer">
+                                <i class="fa-solid fa-compass text-renang group-hover:text-blue-400"></i>
+                                <span class="text-xs sm:text-sm font-bold text-navy group-hover:text-white">Underwater Nav</span>
+                            </div>
+                            <div class="bg-white border border-slate-100 rounded-2xl p-4 flex items-center space-x-3 hover:border-renang/30 group-hover:bg-white/5 group-hover:border-white/10 group-hover:hover:bg-white/15 group-hover:hover:border-white/20 transition-all duration-300 cursor-pointer">
+                                <i class="fa-solid fa-lungs text-renang group-hover:text-blue-400"></i>
+                                <span class="text-xs sm:text-sm font-bold text-navy group-hover:text-white">Breathing Control</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WATER SAFETY TIMELINE -->
+            <div class="mb-24 reveal">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <span class="text-renang text-xs font-bold uppercase tracking-widest">Crucial Protocols</span>
+                    <h3 class="font-display text-3xl font-black text-navy mt-1">Water Safety Protocols</h3>
+                    <p class="text-sm text-slate-500 mt-2">Alur prosedur keselamatan wajib demi kelancaran eksplorasi air tanpa resiko.</p>
+                </div>
+
+                <!-- Modern Timeline Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
+                    <!-- Line accent for md screen -->
+                    <div class="hidden md:block absolute top-[45px] left-[10%] right-[10%] h-0.5 bg-gradient-to-r from-renang/20 via-renang to-renang/20 z-0"></div>
+
+                    <!-- Step 1 -->
+                    <div class="relative z-10 flex flex-col items-center text-center">
+                        <div class="w-16 h-16 rounded-full bg-white border-2 border-renang text-renang flex justify-center items-center text-xl font-bold shadow-md mb-6 hover:scale-110 transition-transform">
+                            01
+                        </div>
+                        <h4 class="font-display font-bold text-lg text-navy mb-2">Rescue Techniques</h4>
+                        <p class="text-xs text-slate-500 leading-relaxed max-w-[200px]">Pelajari teknik menjangkau korban tenggelam dengan cepat dan efisien.</p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="relative z-10 flex flex-col items-center text-center">
+                        <div class="w-16 h-16 rounded-full bg-white border-2 border-renang text-renang flex justify-center items-center text-xl font-bold shadow-md mb-6 hover:scale-110 transition-transform">
+                            02
+                        </div>
+                        <h4 class="font-display font-bold text-lg text-navy mb-2">Emergency Response</h4>
+                        <p class="text-xs text-slate-500 leading-relaxed max-w-[200px]">Prosedur mengontak bantuan darurat serta koordinasi lapangan darurat.</p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="relative z-10 flex flex-col items-center text-center">
+                        <div class="w-16 h-16 rounded-full bg-white border-2 border-renang text-renang flex justify-center items-center text-xl font-bold shadow-md mb-6 hover:scale-110 transition-transform">
+                            03
+                        </div>
+                        <h4 class="font-display font-bold text-lg text-navy mb-2">First Aid</h4>
+                        <p class="text-xs text-slate-500 leading-relaxed max-w-[200px]">Pemberian bantuan pernafasan buatan (CPR) dan penanganan hipotermia.</p>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="relative z-10 flex flex-col items-center text-center">
+                        <div class="w-16 h-16 rounded-full bg-white border-2 border-renang text-renang flex justify-center items-center text-xl font-bold shadow-md mb-6 hover:scale-110 transition-transform">
+                            04
+                        </div>
+                        <h4 class="font-display font-bold text-lg text-navy mb-2">Risk Assessment</h4>
+                        <p class="text-xs text-slate-500 leading-relaxed max-w-[200px]">Menganalisis bahaya cuaca buruk, arus air deras, dan kedalaman air.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PINTEREST STYLE MASONRY GALLERY USING YOUR ACTUAL IMAGE ASSETS -->
+            <div class="reveal">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <span class="text-renang text-xs font-bold uppercase tracking-widest">Visual Diary</span>
+                    <h3 class="font-display text-3xl font-black text-navy mt-1">CampusFit Gallery</h3>
+                </div>
+
+                <!-- Masonry Gallery container integrating all provided images -->
+                <div class="columns-1 sm:columns-2 md:columns-3 lg:columns-4 gap-6 space-y-6">
+                    <!-- Item 1 (image 4.jpg) -->
+                    <div class="break-inside-avoid relative rounded-3xl overflow-hidden group shadow-md cursor-pointer hover:shadow-xl transition-shadow duration-300" onclick="openLightbox('https://i.imgur.com/gvPY0Qd.png')">
+                        <img src=https://i.imgur.com/gvPY0Qd.png" alt="Kampus Atma Jaya" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/400x300/fe5d41/ffffff?text=Atma+Jaya+Kampus'">
+                        <div class="absolute inset-0 bg-navy/60 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-300">
+                            <i class="fa-solid fa-magnifying-glass-plus text-white text-3xl"></i>
+                        </div>
+                    </div>
+                    <!-- Item 2 (image 5.jpg) -->
+                    <div class="break-inside-avoid relative rounded-3xl overflow-hidden group shadow-md cursor-pointer hover:shadow-xl transition-shadow duration-300" onclick="openLightbox('https://i.imgur.com/VZkRGUK.png')">
+                        <img src="https://i.imgur.com/VZkRGUK.png" alt="Mahasiswa" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/400x400/fe5d41/ffffff?text=Atma+Jaya+Mahasiswa'">
+                        <div class="absolute inset-0 bg-navy/60 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-300">
+                            <i class="fa-solid fa-magnifying-glass-plus text-white text-3xl"></i>
+                        </div>
+                    </div>
+                    <!-- Item 3 (image 6.jpg) -->
+                    <div class="break-inside-avoid relative rounded-3xl overflow-hidden group shadow-md cursor-pointer hover:shadow-xl transition-shadow duration-300" onclick="openLightbox('https://i.imgur.com/GMzKexy.png')">
+                        <img src="https://i.imgur.com/GMzKexy.png" alt="Laboratorium" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/400x300/fe5d41/ffffff?text=Atma+Jaya+Lab'">
+                        <div class="absolute inset-0 bg-navy/60 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-300">
+                            <i class="fa-solid fa-magnifying-glass-plus text-white text-3xl"></i>
+                        </div>
+                    </div>
+                    <!-- Item 4 (image 7.jpg) -->
+                    <div class="break-inside-avoid relative rounded-3xl overflow-hidden group shadow-md cursor-pointer hover:shadow-xl transition-shadow duration-300" onclick="openLightbox('https://i.imgur.com/99v48oP.png')">
+                        <img src="https://i.imgur.com/99v48oP.png" alt="Perpustakaan" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/400x500/fe5d41/ffffff?text=Atma+Jaya+Library'">
+                        <div class="absolute inset-0 bg-navy/60 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-300">
+                            <i class="fa-solid fa-magnifying-glass-plus text-white text-3xl"></i>
+                        </div>
+                    </div>
+                    <!-- Item 5 (image 8.jpg) -->
+                    <div class="break-inside-avoid relative rounded-3xl overflow-hidden group shadow-md cursor-pointer hover:shadow-xl transition-shadow duration-300" onclick="openLightbox('https://i.imgur.com/b8L3lTU.png')">
+                        <img src="https://i.imgur.com/b8L3lTU.png" alt="Statue" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/400x500/3e2878/ffffff?text=Basket+Match'">
+                        <div class="absolute inset-0 bg-navy/60 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-300">
+                            <i class="fa-solid fa-magnifying-glass-plus text-white text-3xl"></i>
+                        </div>
+                    </div>
+                    <!-- Item 6 (image 9.jpg) -->
+                    <div class="break-inside-avoid relative rounded-3xl overflow-hidden group shadow-md cursor-pointer hover:shadow-xl transition-shadow duration-300" onclick="openLightbox('https://i.imgur.com/VYn4UQw.png')">
+                        <img src="https://i.imgur.com/VYn4UQw.png" alt="Tactical Skills" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/400x300/3e2878/ffffff?text=Basket+Block'">
+                        <div class="absolute inset-0 bg-navy/60 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-300">
+                            <i class="fa-solid fa-magnifying-glass-plus text-white text-3xl"></i>
+                        </div>
+                    </div>
+                    <!-- Item 7 (image 10.jpg) -->
+                    <div class="break-inside-avoid relative rounded-3xl overflow-hidden group shadow-md cursor-pointer hover:shadow-xl transition-shadow duration-300" onclick="openLightbox('https://i.imgur.com/tcWxbAF.png')">
+                        <img src="https://i.imgur.com/tcWxbAF.png" alt="Athletic Dev" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/400x400/3e2878/ffffff?text=Basket+Dribble'">
+                        <div class="absolute inset-0 bg-navy/60 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-300">
+                            <i class="fa-solid fa-magnifying-glass-plus text-white text-3xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER SECTION -->
+    <footer id="main-footer" class="bg-navy text-white pt-20 pb-10 border-t border-white/5 relative z-10 transition-all duration-1000">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+            <!-- Col 1: Logo & Tagline -->
+            <div>
+                <h3 class="font-display text-3xl font-black mb-4">
+                    Campus<span class="text-accentBlue">Fit</span>
+                </h3>
+                <p class="text-xs text-slate-400 leading-relaxed mb-6">
+                    Platform kebugaran, gaya hidup, akademisi modern dan prestasi mahasiswa Universitas Katolik Indonesia Atma Jaya.
+                </p>
+                <div class="flex space-x-4">
+                    <!-- Glow Hover Icon -->
+                    <a href="https://www.instagram.com/dappa.padlan/" target="_blank" class="w-10 h-10 rounded-full bg-white/5 flex justify-center items-center hover:bg-atmajaya hover:text-white transition-all duration-300 shadow-sm hover:shadow-atmajaya/50">
+                        <i class="fa-brands fa-instagram text-lg"></i>
+                    </a>
+                    <a href="https://id.linkedin.com/school/universitas-katolik-indonesia-atma-jaya/" target="_blank" class="w-10 h-10 rounded-full bg-white/5 flex justify-center items-center hover:bg-basket hover:text-white transition-all duration-300 shadow-sm hover:shadow-basket/50">
+                        <i class="fa-brands fa-linkedin-in text-lg"></i>
+                    </a>
+                    <a href="https://www.youtube.com/@pickupthetvrn" target="_blank" class="w-10 h-10 rounded-full bg-white/5 flex justify-center items-center hover:bg-renang hover:text-white transition-all duration-300 shadow-sm hover:shadow-renang/50">
+                        <i class="fa-brands fa-youtube text-lg"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Col 2: Navigation Links -->
+            <div>
+                <h4 class="font-display font-bold text-sm uppercase tracking-wider mb-6 text-slate-300">Quick Navigation</h4>
+                <ul class="text-xs space-y-3 text-slate-400">
+                    <li><a href="#hero" class="hover:text-white transition-colors">Hero Space</a></li>
+                    <li><a href="#atmajaya" class="hover:text-white transition-colors">Unika Atma Jaya</a></li>
+                    <li><a href="#basket" class="hover:text-white transition-colors">UKM Basket Atma Jaya</a></li>
+                    <li><a href="#renangselam" class="hover:text-white transition-colors">UKM Renang Selam</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 3: Academic Resources -->
+            <div>
+                <h4 class="font-display font-bold text-sm uppercase tracking-wider mb-6 text-slate-300">Resources Hub</h4>
+                <ul class="text-xs space-y-3 text-slate-400">
+                    <li><a href="javascript:void(0)" onclick="openCampusLifeModal('tab-ukm')" class="hover:text-white transition-colors">Unit Kegiatan Mahasiswa (UKM)</a></li>
+                    <li><a href="javascript:void(0)" onclick="openCampusLifeModal('tab-dormitory')" class="hover:text-white transition-colors">Campus Dormitory</a></li>
+                    <li><a href="javascript:void(0)" onclick="openCampusLifeModal('tab-perpustakaan')" class="hover:text-white transition-colors">Library & Resources</a></li>
+                    <li><a href="javascript:void(0)" onclick="openCampusLifeModal('tab-career')" class="hover:text-white transition-colors">Career Center Hub</a></li>
+                    <li><a href="javascript:void(0)" onclick="openCampusLifeModal('tab-elearning')" class="hover:text-white transition-colors">Atma Jaya E-Learning</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 4: Contact details -->
+            <div>
+                <h4 class="font-display font-bold text-sm uppercase tracking-wider mb-6 text-slate-300">Contact & Support</h4>
+                <p class="text-xs text-slate-400 mb-2">Jl. Jenderal Sudirman No.51, Jakarta 12930</p>
+                <p class="text-xs text-slate-400 mb-4">Email: corcomm@atmajaya.ac.id</p>
+                <a href="https://www.instagram.com/unikaatmajaya/" target="_blank" class="text-xs font-bold text-atmajaya hover:underline">
+                    Connect on Instagram <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p class="text-xs text-slate-500">2026 CampusFit Atma Jaya. Built with high-fidelity for Gen-Z.</p>
+            <button onclick="scrollToTop()" class="bg-white/5 hover:bg-white/15 text-xs text-slate-300 font-bold px-4 py-2 rounded-full border border-white/10 transition-colors">
+                Back to Top <i class="fa-solid fa-arrow-up ml-2"></i>
+            </button>
+        </div>
+    </footer>
+
+    <!-- MODAL POPUPS & CUSTOM TOAST SYSTEMS -->
+
+    <!-- LIGHTBOX FOR GALLERY -->
+    <div id="lightbox" class="fixed inset-0 z-50 bg-navy/95 hidden justify-center items-center p-4">
+        <button onclick="closeLightbox()" class="absolute top-6 right-6 text-white text-3xl hover:text-red-400 transition-colors">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="max-w-4xl max-h-[80vh]">
+            <img id="lightbox-img" src="" alt="Lightbox image" class="w-full h-full object-contain rounded-2xl border border-white/10">
+        </div>
+    </div>
+
+    <!-- MODAL 1: FACULTY DETAILS -->
+    <div id="facultyModal" class="fixed inset-0 z-50 bg-navy/85 backdrop-blur-sm hidden justify-center items-center p-4">
+        <div class="bg-white text-navy rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl relative border border-slate-100">
+            <div class="h-2 bg-atmajaya w-full"></div>
+            
+            <button onclick="closeFacultyModal()" class="absolute top-6 right-6 text-slate-400 hover:text-atmajaya transition-colors text-2xl">
+                <i class="fa-solid fa-circle-xmark"></i>
+            </button>
+
+            <div class="p-8">
+                <div class="flex items-center space-x-4 mb-6">
+                    <div id="faculty-icon" class="w-16 h-16 rounded-2xl bg-atmajaya/10 text-atmajaya flex justify-center items-center text-3xl">
+                        <i class="fa-solid fa-briefcase"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs uppercase tracking-widest text-atmajaya font-bold">Fakultas Highlight</span>
+                        <h3 id="faculty-title" class="font-display text-2xl font-black text-navy leading-tight">Faculty Title</h3>
+                    </div>
+                </div>
+
+                <p id="faculty-desc" class="text-sm text-slate-600 leading-relaxed mb-6">Faculty detailed description will be loaded here based on choice.</p>
+
+                <h4 class="font-bold text-sm text-navy uppercase tracking-wider mb-4">Program Studi yang Tersedia:</h4>
+                <div id="program-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
+                    <!-- Dynamic Program List -->
+                </div>
+
+                <div class="flex justify-end space-x-3 border-t border-slate-100 pt-6">
+                    <button onclick="closeFacultyModal()" class="px-6 py-2 rounded-full border border-slate-200 text-xs font-bold hover:bg-slate-50 transition-colors">
+                        Tutup
+                    </button>
+                    <button id="view-program-btn" class="px-6 py-2 bg-atmajaya hover:bg-navy text-white text-xs font-bold rounded-full hover:shadow-lg transition-all duration-300">
+                        View Program
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: DETAILED PROGRAM VIEW -->
+    <div id="programDetailModal" class="fixed inset-0 z-50 bg-navy/90 backdrop-blur-md hidden justify-center items-center p-4">
+        <div class="bg-white text-navy rounded-3xl w-full max-w-3xl max-h-[85vh] overflow-y-auto shadow-2xl relative border border-slate-200">
+            <div class="h-2 bg-atmajaya w-full"></div>
+            
+            <button onclick="closeProgramDetailModal()" class="absolute top-6 right-6 text-slate-400 hover:text-atmajaya transition-colors text-2xl">
+                <i class="fa-solid fa-circle-xmark"></i>
+            </button>
+
+            <div class="p-8">
+                <span class="text-xs uppercase tracking-widest text-atmajaya font-bold mb-1 block">Silabus & Kompetensi</span>
+                <h3 id="detail-prodi-title" class="font-display text-2xl sm:text-3xl font-black text-navy mb-6">Program Detail</h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <!-- Karir -->
+                    <div class="bg-slate-50 rounded-2xl p-6 border border-slate-100">
+                        <div class="w-10 h-10 rounded-xl bg-atmajaya/10 text-atmajaya flex justify-center items-center text-lg mb-4">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </div>
+                        <h4 class="font-display font-bold text-sm text-navy mb-2">Prospek Karir</h4>
+                        <ul id="detail-prodi-karir" class="text-xs text-slate-500 space-y-2">
+                            <!-- Dynamic items -->
+                        </ul>
+                    </div>
+
+                    <!-- Mata Kuliah -->
+                    <div class="bg-slate-50 rounded-2xl p-6 border border-slate-100">
+                        <div class="w-10 h-10 rounded-xl bg-atmajaya/10 text-atmajaya flex justify-center items-center text-lg mb-4">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+                        <h4 class="font-display font-bold text-sm text-navy mb-2">Mata Kuliah Utama</h4>
+                        <ul id="detail-prodi-makul" class="text-xs text-slate-500 space-y-2">
+                            <!-- Dynamic items -->
+                        </ul>
+                    </div>
+
+                    <!-- Kompetensi -->
+                    <div class="bg-slate-50 rounded-2xl p-6 border border-slate-100">
+                        <div class="w-10 h-10 rounded-xl bg-atmajaya/10 text-atmajaya flex justify-center items-center text-lg mb-4">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <h4 class="font-display font-bold text-sm text-navy mb-2">Kompetensi Lulusan</h4>
+                        <ul id="detail-prodi-kompetensi" class="text-xs text-slate-500 space-y-2">
+                            <!-- Dynamic items -->
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="flex justify-end">
+                    <button onclick="closeProgramDetailModal()" class="px-6 py-2.5 bg-navy hover:bg-atmajaya text-white text-xs font-bold rounded-full transition-colors">
+                        Selesai & Tutup
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: CAMPUS LIFE PORTAL (MULTI TABS) -->
+    <div id="campusLifeModal" class="fixed inset-0 z-50 bg-navy/85 backdrop-blur-sm hidden justify-center items-center p-4">
+        <div class="bg-white text-navy rounded-3xl w-full max-w-4xl max-h-[85vh] overflow-y-auto shadow-2xl relative border border-slate-200">
+            <button onclick="closeCampusLifeModal()" class="absolute top-6 right-6 text-slate-400 hover:text-atmajaya transition-colors text-2xl">
+                <i class="fa-solid fa-circle-xmark"></i>
+            </button>
+
+            <!-- Navigation Tabs -->
+            <div class="border-b border-slate-100">
+                <div class="p-8 pb-4">
+                    <h3 class="font-display text-2xl font-black text-navy mb-4">Campus Life Portal</h3>
+                    <div class="flex flex-wrap gap-2 text-xs font-bold text-slate-400">
+                        <button onclick="switchTab('tab-ukm')" id="btn-tab-ukm" class="px-4 py-2 rounded-full bg-navy text-white transition-all duration-300">UKM</button>
+                        <button onclick="switchTab('tab-dormitory')" id="btn-tab-dormitory" class="px-4 py-2 rounded-full hover:bg-slate-100 transition-all duration-300">Dormitory</button>
+                        <button onclick="switchTab('tab-perpustakaan')" id="btn-tab-perpustakaan" class="px-4 py-2 rounded-full hover:bg-slate-100 transition-all duration-300">Perpustakaan</button>
+                        <button onclick="switchTab('tab-career')" id="btn-tab-career" class="px-4 py-2 rounded-full hover:bg-slate-100 transition-all duration-300">Career Center</button>
+                        <button onclick="switchTab('tab-elearning')" id="btn-tab-elearning" class="px-4 py-2 rounded-full hover:bg-slate-100 transition-all duration-300">E-Learning</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Contents -->
+            <div class="p-8">
+                <!-- Content UKM -->
+                <div id="tab-ukm" class="campus-tab-content block">
+                    <h4 class="font-display text-lg font-bold text-navy mb-3">Unit Kegiatan Mahasiswa (UKM)</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                        UKM Unika Atma Jaya menyajikan beragam wadah minat dan bakat mahasiswa guna menciptakan keseimbangan optimal antara aktivitas perkuliahan akademik dengan sosial non-akademik. Mulai dari UKM Basket, Swimming & Diving, Paduan Suara, Pecinta Alam, Teater, hingga Robotika.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                            <h5 class="font-bold text-sm text-navy mb-1">UKM Olahraga</h5>
+                            <p class="text-xs text-slate-500">Mengembangkan minat fisik berstandar turnamen nasional.</p>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                            <h5 class="font-bold text-sm text-navy mb-1">Seni & Budaya</h5>
+                            <p class="text-xs text-slate-500">Mengeksplorasi bakat seni rupa, teater, paduan suara, dan musik modern.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content Dormitory -->
+                <div id="tab-dormitory" class="campus-tab-content hidden">
+                    <h4 class="font-display text-lg font-bold text-navy mb-3">Premium Dormitory Kampus BSD</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                        Asrama modern yang terletak strategis di area Kampus BSD Unika Atma Jaya. Dirancang khusus dengan fasilitas pendukung premium lengkap demi menjamin kenyamanan belajar, bersosialisasi, serta beristirahat para mahasiswa berdedikasi tinggi.
+                    </p>
+                    <ul class="text-xs text-slate-500 space-y-2">
+                        <li><i class="fa-solid fa-check text-atmajaya mr-2"></i> Keamanan 24/7 Terintegrasi</li>
+                        <li><i class="fa-solid fa-check text-atmajaya mr-2"></i> High-Speed Wi-Fi Area</li>
+                        <li><i class="fa-solid fa-check text-atmajaya mr-2"></i> Lounge Belajar dan Gym Center Mandiri</li>
+                    </ul>
+                </div>
+
+                <!-- Content Perpustakaan -->
+                <div id="tab-perpustakaan" class="campus-tab-content hidden">
+                    <h4 class="font-display text-lg font-bold text-navy mb-3">Perpustakaan & Resource Center</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                        Perpustakaan Unika Atma Jaya adalah pusat literasi terlengkap yang menyajikan jutaan koleksi buku cetak, e-journal internasional ternama, ruang diskusi kedap suara modern, hingga laboratorium komputer canggih terintegrasi penuh.
+                    </p>
+                    <div class="p-4 bg-slate-50 border border-slate-100 rounded-2xl text-xs text-slate-500">
+                        <span class="font-bold text-navy">Jam Operasional:</span> Senin - Sabtu, 08:00 - 18:00 WIB
+                    </div>
+                </div>
+
+                <!-- Content Career Center -->
+                <div id="tab-career" class="campus-tab-content hidden">
+                    <h4 class="font-display text-lg font-bold text-navy mb-3">Career Development Center (CDC)</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                        Career Center melatih dan menyiapkan seluruh mahasiswa Unika Atma Jaya agar dapat bersaing di bursa karir profesional. Menghubungkan ribuan talenta kampus langsung ke industri top tier nasional maupun multinasional melalui program magang reguler.
+                    </p>
+                </div>
+
+                <!-- Content E-Learning -->
+                <div id="tab-elearning" class="campus-tab-content hidden">
+                    <h4 class="font-display text-lg font-bold text-navy mb-3">E-Learning Unika Atma Jaya</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                        Akses perkuliahan jarak jauh yang tangguh, penugasan digital berbasis teknologi mutakhir, forum diskusi interaktif kelas, hingga pengunggahan ujian terjadwal rapi dalam satu sistem portal komprehensif terpadu.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT FOR ENTIRE WEBSITE FUNCTIONALITY -->
+    <script>
+        // Progress Bar Simulation on Load
+        let loadProgress = 0;
+        const progressInterval = setInterval(() => {
+            loadProgress += Math.floor(Math.random() * 25) + 10;
+            if (loadProgress >= 100) {
+                loadProgress = 100;
+                clearInterval(progressInterval);
+                setTimeout(() => {
+                    const loader = document.getElementById('loader');
+                    loader.style.opacity = '0';
+                    setTimeout(() => {
+                        loader.style.display = 'none';
+                    }, 700);
+                }, 300);
+            }
+            document.getElementById('loader-progress').style.width = loadProgress + '%';
+        }, 120);
+
+        // Scroll Progress Bar Tracker
+        window.addEventListener('scroll', () => {
+            const winScroll = document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+        });
+
+        // Mouse Parallax for Hero Background and Card Lift Effect
+        const heroSection = document.getElementById('hero');
+        const orb1 = document.getElementById('bg-orbs-1');
+        const orb2 = document.getElementById('bg-orbs-2');
+
+        heroSection.addEventListener('mousemove', (e) => {
+            const mouseX = e.clientX;
+            const mouseY = e.clientY;
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+
+            const dx = (mouseX - w / 2) * 0.05;
+            const dy = (mouseY - h / 2) * 0.05;
+
+            orb1.style.transform = `translate(${dx}px, ${dy}px)`;
+            orb2.style.transform = `translate(${-dx}px, ${-dy}px)`;
+        });
+
+        // 3D Card Hover Tilt Effect for Hero Cards
+        const tiltCards = document.querySelectorAll('[data-tilt-card]');
+        tiltCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left - (rect.width / 2);
+                const y = e.clientY - rect.top - (rect.height / 2);
+                
+                const rx = -(y / rect.height) * 20;
+                const ry = (x / rect.width) * 20;
+
+                card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) scale3d(1.03, 1.03, 1.03)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+            });
+        });
+
+        // Intersection Observer for Scroll Reveals
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    if (entry.target.querySelector('#counter-section')) {
+                        startCounters();
+                    }
+                }
+            });
+        }, { threshold: 0.15 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Scroll helper function
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Counter Animation
+        let countersStarted = false;
+        function startCounters() {
+            if (countersStarted) return;
+            countersStarted = true;
+            const counters = document.querySelectorAll('.counter-val');
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                let current = 0;
+                const speed = target / 50; 
+
+                const updateCount = () => {
+                    current += speed;
+                    if (current < target) {
+                        counter.innerText = Math.floor(current).toLocaleString('id-ID');
+                        setTimeout(updateCount, 30);
+                    } else {
+                        counter.innerText = target.toLocaleString('id-ID');
+                    }
+                };
+                updateCount();
+            });
+        }
+
+        // Lightbox for Gallery Showcase
+        function openLightbox(src) {
+            const lightbox = document.getElementById('lightbox');
+            const img = document.getElementById('lightbox-img');
+            img.src = src;
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('flex');
+            lightbox.classList.add('hidden');
+        }
+
+        // STATIC FACULTY DATA WITH DETAILED PROGRAM INFORMATION
+        const facultyData = {
+            1: {
+                title: "Fakultas Bisnis dan Inovasi Sosial",
+                desc: "Fakultas Bisnis dan Inovasi Sosial Unika Atma Jaya didesain khusus bagi peminat dunia manajerial, kewirausahaan, serta kepengurusan korporat global yang cerdas, adaptif, serta sarat inovasi tak terbatas.",
+                icon: "fa-briefcase",
+                prodi: [
+                    "Manajemen", "Akuntansi", "Ekonomi Pembangunan", "Administrasi Bisnis", 
+                    "Ilmu Komunikasi", "Pariwisata", "Program Profesi Akuntansi", 
+                    "Magister Manajemen", "Magister Akuntansi", "Magister Ekonomi Terapan", 
+                    "Magister Administrasi Bisnis"
+                ],
+                detail: {
+                    career: ["Business Analyst", "Marketing Director", "Professional Accountant", "Public Relations Specialist", "Business Consultant"],
+                    courses: ["Manajemen Keuangan", "Sains Manajemen", "Forensic Accounting", "Digital Business Transformation", "Investment & Fintech"],
+                    competencies: ["Kemampuan analisis finansial tajam", "Kompetensi merancang strategi digital global", "Kreativitas inovasi wirausaha", "Kemampuan negosiasi internasional"]
+                }
+            },
+            2: {
+                title: "Fakultas Pendidikan dan Bahasa",
+                desc: "Mengembangkan pendidik unggul berpikiran maju, profesional bahasa terakreditasi nasional, serta konselor berempati tinggi penunjang kemajuan generasi berikutnya.",
+                icon: "fa-language",
+                prodi: [
+                    "Pendidikan Bahasa Inggris", "Pendidikan Keagamaan Katolik", "Bimbingan & Konseling", 
+                    "Pendidikan Guru SD", "Magister Linguistik Terapan Bahasa Inggris", 
+                    "Doktor Linguistik Terapan Bahasa Inggris", "Program Profesi Guru"
+                ],
+                detail: {
+                    career: ["English Educator", "School Counselor", "Educational Consultant", "Linguistic Researcher", "Content Specialist"],
+                    courses: ["Digital Pedagogy", "Creative Writing", "Language Assessment", "Design Thinking in Education", "ICT-based Instruction"],
+                    competencies: ["Keahlian pengajaran berbasis teknologi modern", "Kompetensi analisis psikologis siswa", "Kemampuan komunikasi lisan berkelas dunia"]
+                }
+            },
+            3: {
+                title: "Fakultas Biosains, Teknologi dan Inovasi",
+                desc: "Mempelopori penelitian industri mekanikal mutakhir, rekayasa sirkuit elektro canggih, hingga pengolahan pangan bernilai bioteknologi tinggi berorientasi keberlanjutan.",
+                icon: "fa-microscope",
+                prodi: [
+                    "Teknik Mesin", "Teknik Elektro", "Teknik Industri", "Sistem Informasi", 
+                    "Magister Teknik Mesin", "Magister Teknik Elektro", "Bioteknologi", 
+                    "Teknologi Pangan", "Magister Bioteknologi", "Profesi Insinyur"
+                ],
+                detail: {
+                    career: ["System Architect", "Biotechnologist", "Production Engineer", "Food Safety Auditor", "Automation Engineer"],
+                    courses: ["Sistem Kontrol Otomasi", "Mikrobiologi Industri", "Food Processing Tech", "Database Management", "Engineering Design"],
+                    competencies: ["Pemahaman mendalam rekayasa sistem", "Keahlian riset biologi molekular", "Desain manufaktur cerdas inovatif"]
+                }
+            },
+            4: {
+                title: "Fakultas Hukum",
+                desc: "Membentuk yuris, jaksa, pengacara korporat terhormat, serta penegak konstitusi yang memegang teguh integritas moral, kebenaran sejati, serta kemaslahatan masyarakat luas.",
+                icon: "fa-scale-balanced",
+                prodi: ["Sarjana Ilmu Hukum", "Magister Ilmu Hukum"],
+                detail: {
+                    career: ["Corporate Lawyer", "Legal Analyst", "Judge", "Public Prosecutor", "Diplomatic Consultant"],
+                    courses: ["Hukum Pidana & Perdata", "Hukum Bisnis Internasional", "Arbitrase & Resolusi Konflik", "Hukum Hak Kekayaan Intelektual"],
+                    competencies: ["Kemampuan analisis pasal hukum mendalam", "Keahlian advokasi & pembelaan hukum", "Integritas moral tinggi profesional"]
+                }
+            },
+            5: {
+                title: "Fakultas Kedokteran dan Ilmu Kesehatan",
+                desc: "Menyiapkan dokter masa depan berdedikasi tinggi serta apoteker handal yang sigap, terampil, dan berempati luas bagi pemulihan kesehatan masyarakat.",
+                icon: "fa-user-doctor",
+                prodi: [
+                    "Sarjana Kedokteran", "Pendidikan Profesi Dokter", "Sarjana Farmasi", 
+                    "Magister Biomedik", "Pendidikan Profesi Apoteker", 
+                    "Spesialis Kedokteran Keluarga Layanan Primer", "Spesialis Kedokteran Olahraga", 
+                    "Spesialis Ilmu Penyakit Dalam"
+                ],
+                detail: {
+                    career: ["General Practitioner", "Sports Medicine Specialist", "Clinical Pharmacist", "Biomedical Researcher", "Hospital Administrator"],
+                    courses: ["Anatomi Klinis", "Farmakoterapi Lanjutan", "Kedokteran Olahraga", "Patologi Patofisiologi", "Imunologi Medis"],
+                    competencies: ["Keahlian diagnosa penyakit akurat", "Kecakapan tindakan medis darurat", "Etika profesi medis berstandar internasional"]
+                }
+            },
+            6: {
+                title: "Fakultas Psikologi",
+                desc: "Menelaah dan mendedah labirin kejiwaan manusia, kepribadian, serta kesehatan mental demi merajut relasi harmoni dalam ekosistem masyarakat dinamis.",
+                icon: "fa-brain",
+                prodi: [
+                    "Sarjana Psikologi", "Magister Psikologi", "Doktor Psikologi", 
+                    "Pendidikan Profesi Psikolog"
+                ],
+                detail: {
+                    career: ["Clinical Psychologist", "HRD & Talent Acquisition", "User Experience (UX) Researcher", "Mental Health Coach", "Family Counselor"],
+                    courses: ["Psikodiagnostik", "Psikologi Perkembangan", "Metodologi Penelitian Perilaku", "Intervensi Psikososial", "Kesehatan Mental"],
+                    competencies: ["Keahlian asesmen psikologis terakreditasi", "Kemampuan komunikasi konseling mendalam", "Pemahaman riset perilaku kognitif"]
+                }
+            }
+        };
+
+        let selectedFacultyId = null;
+
+        // Faculty Modal Controls
+        function openFacultyModal(id) {
+            selectedFacultyId = id;
+            const faculty = facultyData[id];
+            
+            document.getElementById('faculty-title').innerText = faculty.title;
+            document.getElementById('faculty-desc').innerText = faculty.desc;
+            
+            const iconContainer = document.getElementById('faculty-icon');
+            iconContainer.innerHTML = `<i class="fa-solid ${faculty.icon}"></i>`;
+            
+            const progContainer = document.getElementById('program-list');
+            progContainer.innerHTML = '';
+            
+            faculty.prodi.forEach((p, idx) => {
+                progContainer.innerHTML += `
+                    <div class="bg-slate-50 border border-slate-100 p-3 rounded-xl flex items-center space-x-2 text-xs font-semibold text-navy">
+                        <span class="w-5 h-5 bg-atmajaya/10 text-atmajaya rounded-full flex justify-center items-center font-bold text-[10px]">${idx+1}</span>
+                        <span class="truncate">${p}</span>
+                    </div>
+                `;
+            });
+
+            const btn = document.getElementById('view-program-btn');
+            btn.onclick = () => {
+                openProgramDetailModal(id);
+            };
+
+            const modal = document.getElementById('facultyModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeFacultyModal() {
+            const modal = document.getElementById('facultyModal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+
+        // Program Detail Modal Controls
+        function openProgramDetailModal(id) {
+            closeFacultyModal();
+            const faculty = facultyData[id];
+            
+            document.getElementById('detail-prodi-title').innerText = faculty.title + " (Curriculum Info)";
+            
+            const careerUl = document.getElementById('detail-prodi-karir');
+            careerUl.innerHTML = '';
+            faculty.detail.career.forEach(item => {
+                careerUl.innerHTML += `<li><i class="fa-solid fa-arrow-trend-up text-atmajaya mr-2"></i> ${item}</li>`;
+            });
+
+            const coursesUl = document.getElementById('detail-prodi-makul');
+            coursesUl.innerHTML = '';
+            faculty.detail.courses.forEach(item => {
+                coursesUl.innerHTML += `<li><i class="fa-solid fa-square-check text-atmajaya mr-2"></i> ${item}</li>`;
+            });
+
+            const compUl = document.getElementById('detail-prodi-kompetensi');
+            compUl.innerHTML = '';
+            faculty.detail.competencies.forEach(item => {
+                compUl.innerHTML += `<li><i class="fa-solid fa-circle-nodes text-atmajaya mr-2"></i> ${item}</li>`;
+            });
+
+            const modal = document.getElementById('programDetailModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProgramDetailModal() {
+            const modal = document.getElementById('programDetailModal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+
+        // Campus Life Portal Controls with dynamic default tab support
+        function openCampusLifeModal(defaultTab = 'tab-ukm') {
+            const modal = document.getElementById('campusLifeModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            switchTab(defaultTab);
+        }
+
+        function closeCampusLifeModal() {
+            const modal = document.getElementById('campusLifeModal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+
+        function switchTab(tabId) {
+            const contents = document.querySelectorAll('.campus-tab-content');
+            contents.forEach(item => {
+                item.classList.add('hidden');
+                item.classList.remove('block');
+            });
+
+            document.getElementById(tabId).classList.remove('hidden');
+            document.getElementById(tabId).classList.add('block');
+
+            const buttons = document.querySelectorAll('[id^="btn-tab-"]');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-navy', 'text-white');
+                btn.classList.add('hover:bg-slate-100');
+            });
+
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.remove('hover:bg-slate-100');
+            activeBtn.classList.add('bg-navy', 'text-white');
+        }
+
+        // Generate water bubbles dynamically for Renang Selam background section
+        const bubblesContainer = document.getElementById('bubbles-container');
+        for (let i = 0; i < 15; i++) {
+            const bubble = document.createElement('div');
+            bubble.classList.add('bubble');
+            bubble.style.left = `${Math.random() * 100}%`;
+            bubble.style.width = `${Math.random() * 40 + 10}px`;
+            bubble.style.height = bubble.style.width;
+            bubble.style.animationDelay = `${Math.random() * 5}s`;
+            bubble.style.animationDuration = `${Math.random() * 5 + 6}s`;
+            bubblesContainer.appendChild(bubble);
+        }
+    </script>
+</body>
+</html>
